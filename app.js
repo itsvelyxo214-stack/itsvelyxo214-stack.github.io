@@ -8,6 +8,9 @@
   var X_HANDLE = "Its_velyxo";
 
   var TOOLS = [
+    { id: "quit-porn-freedom", name: "Quit Porn Freedom", maker: "Featured Pick", category: "Featured", price: "Free", url: "https://quit-porn-freedom.vercel.app", pick: true,
+      summary: "Free interactive web app to break bad habits, track streaks, and stay focused.",
+      about: "Featured pick on Velyxo. Open the app to start tracking your progress and building daily discipline." },
     { id: "chatgpt", name: "ChatGPT", maker: "OpenAI", category: "Chat", price: "Freemium", url: "https://chatgpt.com", pick: true,
       summary: "OpenAI's assistant for writing, coding, images and everyday questions.",
       about: "A general-purpose AI assistant. The free plan covers everyday chat, and paid plans add higher limits and newer models." },
@@ -100,7 +103,7 @@
       about: "Download and chat with open models offline on Mac, Windows or Linux." }
   ];
 
-  var CATEGORIES = ["Chat", "Images", "Video", "Voice & Music", "Creators & Design", "Research & Docs", "APIs & Models"];
+  var CATEGORIES = ["Featured", "Chat", "Images", "Video", "Voice & Music", "Creators & Design", "Research & Docs", "APIs & Models"];
   var PRICES = ["All", "Free", "Freemium"];
   var state = { q: "", category: "All", price: "All" };
 
@@ -113,18 +116,37 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-tg]"), function (a) { a.href = TELEGRAM_URL; a.hidden = false; });
   }
 
-  // Gate
-  var gate = $("gate"), followBtn = $("follow-btn"), unlockBtn = $("unlock-btn"), status = $("gate-status");
-  var followed = false;
+  // Gate (Step 1: Follow X -> Step 2: Join Telegram -> Step 3: Open Directory)
+  var gate = $("gate"), followBtn = $("follow-btn"), tgBtn = $("tg-btn"), unlockBtn = $("unlock-btn"), status = $("gate-status");
+  var followed = false, joinedTg = false;
   followBtn.addEventListener("click", function () {
     if (followed) return;
     followed = true;
     status.hidden = false;
-    status.textContent = "Thanks! Unlocking in a few seconds...";
+    status.textContent = "Checking Step 1...";
     setTimeout(function () {
+      followBtn.className = "btn btn-ghost";
+      followBtn.textContent = "1. Followed @Its_velyxo ✓";
+      tgBtn.className = "btn btn-primary";
+      tgBtn.removeAttribute("aria-disabled");
+      tgBtn.style.opacity = "";
+      tgBtn.style.pointerEvents = "";
+      status.textContent = "Step 2: Join the Telegram group to unlock.";
+    }, 1800);
+  });
+  tgBtn.addEventListener("click", function (e) {
+    if (!followed) { e.preventDefault(); return; }
+    if (joinedTg) return;
+    joinedTg = true;
+    status.hidden = false;
+    status.textContent = "Checking Step 2...";
+    setTimeout(function () {
+      tgBtn.className = "btn btn-ghost";
+      tgBtn.textContent = "2. Joined Telegram ✓";
       unlockBtn.disabled = false;
-      status.textContent = "Ready. Open the directory.";
-    }, 4000);
+      unlockBtn.className = "btn btn-primary";
+      status.textContent = "Unlocked! Tap Step 3 to open the directory.";
+    }, 1800);
   });
   unlockBtn.addEventListener("click", function () {
     if (unlockBtn.disabled) return;
