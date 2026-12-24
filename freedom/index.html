@@ -1,366 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unlock Access · Velyxo</title>
-  <meta name="description" content="Complete 2 quick steps to unlock instant access." />
-  <style>
-    :root {
-      --bg: #08090d;
-      --card: rgba(20, 22, 31, 0.88);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-active: rgba(124, 156, 255, 0.45);
-      --text: #f5f7ff;
-      --muted: #98a0b8;
-      --accent: #7c9cff;
-      --accent-2: #5eead4;
-      --done: #22c55e;
-      --done-bg: rgba(34, 197, 94, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(650px 420px at 15% 0%, rgba(124, 156, 255, 0.16), transparent 60%),
-        radial-gradient(600px 420px at 85% 100%, rgba(94, 234, 212, 0.12), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    .wrap {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px 24px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-    }
-    .profile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-    .avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid rgba(124, 156, 255, 0.45);
-      margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      background: rgba(94, 234, 212, 0.1);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .sub {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .progress-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.35s ease;
-    }
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .step {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text);
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
-    }
-    .step:hover:not(.locked) {
-      transform: translateY(-1px);
-      border-color: var(--border-active);
-      background: rgba(124, 156, 255, 0.08);
-    }
-    .step.locked {
-      opacity: 0.45;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-    .step.done {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: var(--done-bg);
-    }
-    .step.final-unlocked {
-      border-color: rgba(94, 234, 212, 0.65);
-      background: linear-gradient(135deg, rgba(124, 156, 255, 0.24), rgba(94, 234, 212, 0.2));
-      box-shadow: 0 10px 30px rgba(94, 234, 212, 0.16);
-    }
-    .step-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .num {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-    }
-    .step.done .num {
-      background: var(--done);
-      color: #052e16;
-    }
-    .step.final-unlocked .num {
-      background: var(--accent-2);
-      color: #042f2e;
-    }
-    .meta {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      min-width: 0;
-    }
-    .title {
-      font-size: 15px;
-      font-weight: 650;
-      color: var(--text);
-    }
-    .desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .pill {
-      font-size: 12px;
-      font-weight: 650;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .step.done .pill {
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-    }
-    .step.final-unlocked .pill {
-      background: #ffffff;
-      color: #090b10;
-    }
-    .foot {
-      margin-top: 18px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .foot a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velyxo — Unlock Access</title>
+<meta name="description" content="Follow @Its_velyxo on X and join the Velyxo Telegram group to unlock access.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/jpeg" href="../assets/velyxo-avatar.jpg">
+<link rel="apple-touch-icon" href="../assets/velyxo-avatar.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Velyxo">
+<meta property="og:title" content="Velyxo — Unlock Access">
+<meta property="og:description" content="Follow @Its_velyxo on X and join Telegram to open the site.">
+<meta property="og:image" content="https://itsvelyxo214-stack.github.io/assets/velyxo-avatar.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Its_velyxo">
+<meta name="twitter:title" content="Velyxo — Unlock Access">
+<meta name="twitter:description" content="Follow @Its_velyxo on X and join Telegram to open the site.">
+<meta name="twitter:image" content="https://itsvelyxo214-stack.github.io/assets/velyxo-avatar.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .btn-done {
+    background: #141414;
+    color: #9ca3af;
+    border: 1px solid #262626;
+  }
+  .btn.disabled-link {
+    opacity: 0.42;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+  .step-tag {
+    font-size: 12px;
+    opacity: 0.65;
+    margin-right: 6px;
+  }
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="profile">
-      <img class="avatar" src="../assets/velyxo-avatar.jpg" alt="Velyxo" />
-      <span class="badge">Velyxo · 3-Step Unlock</span>
-      <h1>Unlock Free Access</h1>
-      <p class="sub">Complete Step 1 and Step 2 to unlock the link instantly.</p>
+<section id="gate" class="gate" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <img class="gate-avatar" src="../assets/velyxo-avatar.jpg" alt="Velyxo" width="400" height="400">
+    <h1 id="gate-title">Velyxo</h1>
+    <p class="gate-prompt">Follow <a href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">@Its_velyxo</a> on X and join <a href="https://t.me/velyxo_alpha" target="_blank" rel="noopener noreferrer">Telegram</a> to unlock the link.</p>
+    <div class="gate-actions">
+      <a id="step1-btn" class="btn btn-primary" href="https://x.com/intent/follow?screen_name=Its_velyxo" target="_blank" rel="noopener noreferrer"><span class="step-tag">1.</span> Follow @Its_velyxo on X <span aria-hidden="true">↗</span></a>
+      <a id="step2-btn" class="btn btn-muted disabled-link" href="https://t.me/velyxo_alpha" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span class="step-tag">2.</span> <svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.7 3.3 2.9 10.6c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.9 5.8c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.3 4.8 3.6c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.4-1.4Zm-3.1 3.6-8.5 7.7-.3 3.6-1.4-4.3 10-6.9c.4-.3.8-.1.2.3Z"/></svg> Join Telegram Group <span aria-hidden="true">↗</span></a>
+      <a id="step3-btn" class="btn btn-muted disabled-link" href="https://quit-porn-freedom.vercel.app" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span class="step-tag">3.</span> Open Site <span aria-hidden="true">→</span></a>
     </div>
+    <p class="gate-status" id="gate-status" role="status" aria-live="polite">Step 1 of 3 — Follow @Its_velyxo on X first.</p>
+  </div>
+</section>
 
-    <div class="progress-row">
-      <span id="statusText">0 of 2 steps completed</span>
-      <span id="pctText">0%</span>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<script>
+  (function () {
+    var s1 = document.getElementById("step1-btn");
+    var s2 = document.getElementById("step2-btn");
+    var s3 = document.getElementById("step3-btn");
+    var status = document.getElementById("gate-status");
+    var done1 = false;
+    var done2 = false;
 
-    <div class="steps">
-      <a class="step" id="step1" href="https://x.com/intent/follow?screen_name=Its_velyxo" target="_blank" rel="noopener noreferrer">
-        <div class="step-left">
-          <div class="num" id="num1">1</div>
-          <div class="meta">
-            <span class="title">Follow @Its_velyxo on X</span>
-            <span class="desc">Tap to follow and return here</span>
-          </div>
-        </div>
-        <span class="pill" id="pill1">Follow</span>
-      </a>
+    s1.addEventListener("click", function () {
+      if (done1) return;
+      status.textContent = "Checking Step 1…";
+      setTimeout(function () {
+        done1 = true;
+        s1.className = "btn btn-done";
+        s1.innerHTML = '<span class="step-tag">1.</span> Followed @Its_velyxo ✓';
+        s2.className = "btn btn-primary";
+        s2.removeAttribute("aria-disabled");
+        status.textContent = "Step 2 of 3 — Now join the Telegram group.";
+      }, 1500);
+    });
 
-      <a class="step locked" id="step2" href="https://t.me/velyxo_alpha" target="_blank" rel="noopener noreferrer">
-        <div class="step-left">
-          <div class="num" id="num2">2</div>
-          <div class="meta">
-            <span class="title">Join Telegram Group</span>
-            <span class="desc">Join t.me/velyxo_alpha</span>
-          </div>
-        </div>
-        <span class="pill" id="pill2">Locked</span>
-      </a>
+    s2.addEventListener("click", function (e) {
+      if (!done1) { e.preventDefault(); return; }
+      if (done2) return;
+      status.textContent = "Checking Step 2…";
+      setTimeout(function () {
+        done2 = true;
+        s2.className = "btn btn-done";
+        s2.innerHTML = '<span class="step-tag">2.</span> Joined Telegram ✓';
+        s3.className = "btn btn-primary";
+        s3.removeAttribute("aria-disabled");
+        status.textContent = "Unlocked — Tap Step 3 to open the site.";
+      }, 1500);
+    });
 
-      <a class="step locked" id="step3" href="https://quit-porn-freedom.vercel.app" target="_blank" rel="noopener noreferrer">
-        <div class="step-left">
-          <div class="num" id="num3">3</div>
-          <div class="meta">
-            <span class="title">Open Site</span>
-            <span class="desc">quit-porn-freedom.vercel.app</span>
-          </div>
-        </div>
-        <span class="pill" id="pill3">Locked</span>
-      </a>
-    </div>
-
-    <div class="foot">
-      More AI tools at <a href="../">Velyxo Directory</a>
-    </div>
-  </main>
-
-  <script>
-    (function () {
-      var KEY = "velyxo_unlock_freedom_v1";
-      var state = { s1: false, s2: false };
-      try {
-        var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-        if (saved && typeof saved === "object") {
-          state.s1 = !!saved.s1;
-          state.s2 = !!saved.s2;
-        }
-      } catch (e) {}
-
-      var s1 = document.getElementById("step1");
-      var s2 = document.getElementById("step2");
-      var s3 = document.getElementById("step3");
-      var num1 = document.getElementById("num1");
-      var num2 = document.getElementById("num2");
-      var num3 = document.getElementById("num3");
-      var pill1 = document.getElementById("pill1");
-      var pill2 = document.getElementById("pill2");
-      var pill3 = document.getElementById("pill3");
-      var fill = document.getElementById("progressFill");
-      var statusText = document.getElementById("statusText");
-      var pctText = document.getElementById("pctText");
-
-      function save() {
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-      }
-
-      function render() {
-        var count = (state.s1 ? 1 : 0) + (state.s2 ? 1 : 0);
-        var pct = count * 50;
-        fill.style.width = pct + "%";
-        pctText.textContent = pct + "%";
-        statusText.textContent = count === 2 ? "Unlocked! Tap Step 3 below" : count + " of 2 steps completed";
-
-        if (state.s1) {
-          s1.classList.add("done");
-          num1.textContent = "✓";
-          pill1.textContent = "Done";
-          s2.classList.remove("locked");
-          if (!state.s2) pill2.textContent = "Join";
-        } else {
-          s1.classList.remove("done");
-          num1.textContent = "1";
-          pill1.textContent = "Follow";
-          s2.classList.add("locked");
-          pill2.textContent = "Locked";
-        }
-
-        if (state.s1 && state.s2) {
-          s2.classList.add("done");
-          num2.textContent = "✓";
-          pill2.textContent = "Done";
-          s3.classList.remove("locked");
-          s3.classList.add("final-unlocked");
-          num3.textContent = "→";
-          pill3.textContent = "Open Now";
-        } else {
-          s2.classList.remove("done");
-          num2.textContent = "2";
-          s3.classList.add("locked");
-          s3.classList.remove("final-unlocked");
-          num3.textContent = "3";
-          pill3.textContent = "Locked";
-        }
-      }
-
-      s1.addEventListener("click", function () {
-        setTimeout(function () {
-          state.s1 = true;
-          save();
-          render();
-        }, 600);
-      });
-
-      s2.addEventListener("click", function () {
-        if (!state.s1) return;
-        setTimeout(function () {
-          state.s2 = true;
-          save();
-          render();
-        }, 600);
-      });
-
-      render();
-    })();
-  </script>
+    s3.addEventListener("click", function (e) {
+      if (!done1 || !done2) e.preventDefault();
+    });
+  })();
+</script>
 </body>
 </html>
