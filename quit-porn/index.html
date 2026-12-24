@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quit Porn Freedom — Free Tool by @Its_velyxo</title>
+<meta name="description" content="Unlock Quit Porn Freedom — free interactive tool shared by @Its_velyxo. Follow on X and join Telegram to open.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/jpeg" href="../assets/velyxo-avatar.jpg">
+<link rel="apple-touch-icon" href="../assets/velyxo-avatar.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Velyxo">
+<meta property="og:title" content="Quit Porn Freedom — Free Interactive Tool">
+<meta property="og:description" content="Complete 2 quick steps to unlock Quit Porn Freedom. Shared by @Its_velyxo.">
+<meta property="og:url" content="https://itsvelyxo214-stack.github.io/quit-porn/">
+<meta property="og:image" content="https://itsvelyxo214-stack.github.io/assets/velyxo-avatar.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Its_velyxo">
+<meta name="twitter:title" content="Quit Porn Freedom — Free Interactive Tool">
+<meta name="twitter:description" content="Complete 2 quick steps to unlock Quit Porn Freedom. Shared by @Its_velyxo.">
+<meta name="twitter:image" content="https://itsvelyxo214-stack.github.io/assets/velyxo-avatar.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .btn-done {
+    background: #141414;
+    color: #9ca3af;
+    border: 1px solid #262626;
+  }
+  .btn.disabled-link {
+    opacity: 0.42;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+  .step-tag {
+    font-size: 12px;
+    opacity: 0.65;
+    margin-right: 6px;
+  }
+  #viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0a0a0a;
+    flex-direction: column;
+    z-index: 50;
+  }
+  html.is-unlocked #gate {
+    display: none;
+  }
+  html.is-unlocked #viewer {
+    display: flex;
+  }
+  .vbar {
+    height: 46px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #0a0a0a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+  .vbrand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .vbrand img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .vlinks {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vpill {
+    font-size: 12px;
+    font-weight: 500;
+    color: #d4d4d8;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .vpill:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  #target-frame {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #0a0a0a;
+  }
+</style>
+</head>
+<body>
+<section id="gate" class="gate" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <img class="gate-avatar" src="../assets/velyxo-avatar.jpg" alt="Velyxo" width="400" height="400">
+    <h1 id="gate-title">Quit Porn Freedom</h1>
+    <p class="gate-prompt">Follow <a href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">@Its_velyxo</a> on X and join <a href="https://t.me/velyxo_alpha" target="_blank" rel="noopener noreferrer">Telegram</a> to unlock.</p>
+    <div class="gate-actions">
+      <a id="step1-btn" class="btn btn-primary" href="https://x.com/intent/follow?screen_name=Its_velyxo" target="_blank" rel="noopener noreferrer"><span class="step-tag">1.</span> Follow @Its_velyxo on X <span aria-hidden="true">↗</span></a>
+      <a id="step2-btn" class="btn btn-ghost disabled-link" href="https://t.me/velyxo_alpha" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span class="step-tag">2.</span> <svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.7 3.3 2.9 10.6c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.9 5.8c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.3 4.8 3.6c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.4-1.4Zm-3.1 3.6-8.5 7.7-.3 3.6-1.4-4.3 10-6.9c.4-.3.8-.1.2.3Z"/></svg> Join Telegram Group <span aria-hidden="true">↗</span></a>
+      <button id="step3-btn" class="btn btn-ghost" type="button" disabled><span class="step-tag">3.</span> Open Quit Porn Freedom <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="gate-status" id="gate-status" role="status" aria-live="polite">Step 1 of 3 — Follow @Its_velyxo on X first.</p>
+  </div>
+</section>
+
+<div id="viewer" aria-label="Quit Porn Freedom">
+  <header class="vbar">
+    <a class="vbrand" href="../"><img src="../assets/velyxo-avatar.jpg" alt=""><span>Velyxo</span></a>
+    <nav class="vlinks">
+      <a class="vpill" href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">@Its_velyxo</a>
+      <a class="vpill" href="https://t.me/velyxo_alpha" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a class="vpill" href="https://quit-porn-freedom.vercel.app" target="_blank" rel="noopener noreferrer">Full Tab ↗</a>
+    </nav>
+  </header>
+  <iframe id="target-frame" title="Quit Porn Freedom" allow="clipboard-write; fullscreen"></iframe>
+</div>
+
+<script>
+  (function () {
+    var TARGET_URL = "https://quit-porn-freedom.vercel.app";
+    var s1 = document.getElementById("step1-btn");
+    var s2 = document.getElementById("step2-btn");
+    var s3 = document.getElementById("step3-btn");
+    var status = document.getElementById("gate-status");
+    var frame = document.getElementById("target-frame");
+    var done1 = false;
+    var done2 = false;
+
+    s1.addEventListener("click", function () {
+      if (done1) return;
+      status.textContent = "Checking Step 1…";
+      setTimeout(function () {
+        done1 = true;
+        s1.className = "btn btn-done";
+        s1.innerHTML = '<span class="step-tag">1.</span> Followed @Its_velyxo ✓';
+        s2.className = "btn btn-primary";
+        s2.removeAttribute("aria-disabled");
+        status.textContent = "Step 2 of 3 — Now join the Telegram group.";
+      }, 1500);
+    });
+
+    s2.addEventListener("click", function (e) {
+      if (!done1) { e.preventDefault(); return; }
+      if (done2) return;
+      status.textContent = "Checking Step 2…";
+      setTimeout(function () {
+        done2 = true;
+        s2.className = "btn btn-done";
+        s2.innerHTML = '<span class="step-tag">2.</span> Joined Telegram ✓';
+        s3.disabled = false;
+        s3.className = "btn btn-primary";
+        status.textContent = "Unlocked — Tap Step 3 to open.";
+      }, 1500);
+    });
+
+    s3.addEventListener("click", function () {
+      if (!done1 || !done2) return;
+      frame.src = TARGET_URL;
+      document.documentElement.classList.add("is-unlocked");
+    });
+  })();
+</script>
+</body>
+</html>
