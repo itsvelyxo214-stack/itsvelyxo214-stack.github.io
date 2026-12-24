@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velyxo AI Tools — Curated AI Tools by @Its_velyxo</title>
+<meta name="description" content="A curated directory of AI tools for chat, images, video, voice, design, research and building, each linked to its official page. Curated by Velyxo · @Its_velyxo.">
+<meta name="theme-color" content="#0b0b12">
+<meta name="author" content="Velyxo · @Its_velyxo">
+<link rel="icon" type="image/jpeg" href="assets/velyxo-avatar.jpg">
+<link rel="apple-touch-icon" href="assets/velyxo-avatar.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Velyxo AI Tools">
+<meta property="og:title" content="Velyxo AI Tools — Curated AI Tools by @Its_velyxo">
+<meta property="og:description" content="Curated AI tools across 7 categories, each linked to its official page. Curated by Velyxo · @Its_velyxo.">
+<meta property="og:image" content="assets/velyxo-avatar.jpg">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@Its_velyxo">
+<meta name="twitter:creator" content="@Its_velyxo">
+<meta name="twitter:title" content="Velyxo AI Tools — Curated AI Tools by @Its_velyxo">
+<meta name="twitter:description" content="Curated AI tools across 7 categories, each linked to its official page. Curated by Velyxo · @Its_velyxo.">
+<meta name="twitter:image" content="assets/velyxo-avatar.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- FOLLOW-TO-UNLOCK GATE -->
+<section id="gate" class="gate" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <div class="gate-avatar-wrap"><img class="gate-avatar" src="assets/velyxo-avatar.jpg" alt="Velyxo profile picture" width="400" height="400"></div>
+    <p class="eyebrow">Velyxo · AI Tools</p>
+    <h1 id="gate-title">The AI tools worth your time</h1>
+    <p class="gate-prompt">Follow <a href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">@Its_velyxo</a> on X to unlock the full directory.</p>
+    <div class="gate-actions">
+      <a id="follow-btn" class="btn btn-primary" href="https://x.com/intent/follow?screen_name=Its_velyxo" target="_blank" rel="noopener noreferrer">Follow @Its_velyxo on X <span aria-hidden="true">↗</span></a>
+      <button id="unlock-btn" class="btn btn-ghost" type="button" disabled>I've followed, open the directory <span aria-hidden="true">→</span></button>
+    </div>
+    <a class="gate-tg" data-tg href="#" target="_blank" rel="noopener noreferrer" hidden>Or join the Telegram group</a>
+    <p class="gate-status" id="gate-status" role="status" aria-live="polite" hidden></p>
+  </div>
+</section>
+
+<!-- DIRECTORY -->
+<div id="app" class="app">
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="#" aria-label="Velyxo AI Tools, back to top"><img src="assets/velyxo-avatar.jpg" alt="" width="30" height="30"><span>Velyxo <em>AI Tools</em></span></a>
+      <nav class="bar-links" aria-label="Velyxo links">
+        <a class="pill" href="https://x.com/intent/follow?screen_name=Its_velyxo" target="_blank" rel="noopener noreferrer">Follow on X <span aria-hidden="true">↗</span></a>
+        <a class="pill" data-tg href="#" target="_blank" rel="noopener noreferrer" hidden>
+          <svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.7 3.3 2.9 10.6c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.9 5.8c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.3 4.8 3.6c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.4-1.4Zm-3.1 3.6-8.5 7.7-.3 3.6-1.4-4.3 10-6.9c.4-.3.8-.1.2.3Z"/></svg>
+          <span>Telegram</span></a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero">
+        <p class="eyebrow">Curated by <a href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">@Its_velyxo</a></p>
+        <h2>AI tools, picked and sorted.</h2>
+        <p class="hero-sub">Building and breaking things with AI. This is the short list of tools I keep coming back to, each linked to its official page.</p>
+      </section>
+
+      <section class="controls" aria-label="Search and filters">
+        <label class="search">
+          <span class="sr-only">Search tools</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search tools, e.g. video, voice, free" autocomplete="off">
+        </label>
+        <div id="cats" class="chips" role="group" aria-label="Categories"></div>
+        <div class="row-filters">
+          <div id="prices" class="chips chips-small" role="group" aria-label="Price"></div>
+          <p id="count" class="count" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="results" class="results" aria-label="Tools"></section>
+    </main>
+
+    <footer class="foot">
+      <img src="assets/velyxo-avatar.jpg" alt="" width="40" height="40">
+      <div>
+        <p class="foot-title">Velyxo AI Tools · Curated by <a href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">@Its_velyxo</a></p>
+        <p class="foot-links">
+          <a href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">X ↗</a>
+          <a data-tg href="#" target="_blank" rel="noopener noreferrer" hidden>Telegram ↗</a>
+        </p>
+        <p class="foot-note">Independent list, not affiliated with the tools listed. Names belong to their owners. Prices and free tiers change, so check the official page.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="modal-card"></div>
+</div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">This directory needs JavaScript.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
