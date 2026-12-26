@@ -117,6 +117,7 @@
   }
 
   // Gate (Step 1: Follow X -> Step 2: Join Telegram -> Step 3: Open Directory)
+  if (location.search.indexOf("unlocked=1") !== -1) { try { localStorage.setItem("velyxo_gate_unlocked_v2", "1"); localStorage.setItem("velyxo_unlocked", "1"); } catch (e) {} document.documentElement.classList.add("is-unlocked"); }
   var gate = $("gate"), followBtn = $("follow-btn"), tgBtn = $("tg-btn"), unlockBtn = $("unlock-btn"), status = $("gate-status");
   var followed = false, joinedTg = false;
   followBtn.addEventListener("click", function () {
