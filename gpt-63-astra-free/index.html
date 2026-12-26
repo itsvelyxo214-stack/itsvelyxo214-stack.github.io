@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velyxo | @Its_velyxo — Unlock the Drop</title>
+<meta name="description" content="Velyxo unlock page: paste a @Its_velyxo post link, follow @Its_velyxo on X and join Telegram to unlock the free AI drop.">
+<meta property="og:title" content="Velyxo | @Its_velyxo — Unlock the Drop">
+<meta property="og:description" content="Paste a @Its_velyxo post link, follow @Its_velyxo on X and join Telegram to unlock your free AI tools drop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itsvelyxo214-stack.github.io/gpt-63-astra-free/">
+<meta property="og:image" content="https://itsvelyxo214-stack.github.io/assets/velyxo-avatar.jpg">
+<meta name="theme-color" content="#07090e">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Velyxo | @Its_velyxo — Unlock the Drop">
+<meta name="twitter:description" content="Paste a @Its_velyxo post link, follow @Its_velyxo on X and join Telegram to unlock your free AI tools drop.">
+<meta name="twitter:image" content="https://itsvelyxo214-stack.github.io/assets/velyxo-avatar.jpg">
+<meta name="twitter:site" content="@Its_velyxo">
+<link rel="icon" type="image/jpeg" href="../assets/velyxo-avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07090e;
+  --glass:rgba(15,20,30,0.82);
+  --line:rgba(255,255,255,0.09);
+  --line2:rgba(255,255,255,0.16);
+  --text:#eef2f7;
+  --mute:#9aa6b8;
+  --dim:#6b7689;
+  --em:#10b981;
+  --cy:#06b6d4;
+  --ok:#34d399;
+  --err:#fb7185;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;min-height:100dvh;color:var(--text);font-family:var(--sans);font-weight:400;
+  background:
+    radial-gradient(900px 520px at 12% -8%,rgba(16,185,129,.20),transparent 62%),
+    radial-gradient(820px 520px at 92% 4%,rgba(6,182,212,.17),transparent 62%),
+    radial-gradient(700px 420px at 50% 110%,rgba(16,185,129,.08),transparent 65%),
+    var(--bg);
+  background-attachment:fixed;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 100%);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 100%);
+}
+.bar{
+  max-width:1080px;margin:0 auto;padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--text);text-decoration:none;font-weight:600;font-size:15px;
+}
+.brand img{
+  width:30px;height:30px;border-radius:50%;object-fit:cover;
+  border:1.5px solid rgba(16,185,129,.55);
+}
+.handle{
+  font-family:var(--mono);font-size:12px;color:var(--mute);
+  padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,0.03);text-decoration:none;
+}
+.handle:hover{color:var(--text);border-color:var(--line2)}
+main{
+  max-width:1080px;margin:0 auto;padding:14px 22px 56px;
+  display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:start;
+}
+@media (max-width:860px){
+  main{grid-template-columns:1fr;gap:24px;padding-top:6px}
+}
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ok);
+  padding:6px 12px;border-radius:999px;
+  background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.28);
+  margin-bottom:18px;
+}
+.tag i{
+  width:7px;height:7px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 10px var(--ok);display:inline-block;
+}
+h1{
+  margin:0 0 12px;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:700;
+}
+h1 span{
+  background:linear-gradient(120deg,var(--em),var(--cy));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-p{
+  margin:0 0 24px;color:var(--mute);font-size:16px;line-height:1.55;max-width:440px;
+}
+.steps-list{
+  list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:420px;
+}
+.steps-list li{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;
+  background:rgba(255,255,255,0.025);border:1px solid var(--line);
+  font-size:14px;color:var(--mute);transition:all .2s ease;
+}
+.steps-list li::before{
+  content:attr(data-n);font-family:var(--mono);font-size:11px;font-weight:600;
+  color:var(--dim);padding:3px 7px;border-radius:6px;background:rgba(255,255,255,0.04);
+}
+.steps-list li.active{
+  color:var(--text);border-color:rgba(16,185,129,.40);background:rgba(16,185,129,.08);
+}
+.steps-list li.active::before{color:var(--ok);background:rgba(16,185,129,.16)}
+.steps-list li.done{
+  color:var(--ok);border-color:rgba(52,211,153,.32);background:rgba(16,185,129,.05);
+}
+.steps-list li.done::before{content:'✓';color:#07130f;background:var(--ok)}
+
+.card{
+  background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line2);border-radius:20px;padding:22px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.card-top{
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--mono);font-size:12px;color:var(--mute);margin-bottom:12px;
+}
+.prog{
+  height:5px;border-radius:999px;background:rgba(255,255,255,0.07);overflow:hidden;margin-bottom:20px;
+}
+.prog-fill{
+  height:100%;width:25%;border-radius:999px;
+  background:linear-gradient(90deg,var(--em),var(--cy));transition:width .3s ease;
+}
+.step-box{
+  padding:16px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,0.02);margin-bottom:12px;transition:all .2s ease;
+}
+.step-box:last-of-type{margin-bottom:0}
+.step-box.locked{opacity:.48;pointer-events:none}
+.step-box.current{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.06)}
+.step-box.completed{border-color:rgba(52,211,153,.28);background:rgba(16,185,129,.03)}
+.step-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;
+}
+.step-title{
+  margin:0;font-size:16px;font-weight:600;color:var(--text);
+}
+.step-badge{
+  font-family:var(--mono);font-size:11px;color:var(--dim);
+}
+.step-box.current .step-badge,.step-box.completed .step-badge{color:var(--ok)}
+.step-desc{
+  margin:0 0 12px;font-size:13.5px;color:var(--mute);line-height:1.45;
+}
+.input-row{
+  display:flex;gap:8px;align-items:center;
+}
+.input-row input{
+  flex:1;min-width:0;padding:11px 13px;border-radius:10px;
+  background:rgba(7,9,14,.85);border:1px solid var(--line2);color:var(--text);
+  font-family:var(--mono);font-size:12.5px;outline:none;
+}
+.input-row input:focus{border-color:var(--em)}
+.paste-btn{
+  padding:11px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:rgba(255,255,255,0.06);color:var(--text);font-family:var(--sans);
+  font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;
+}
+.paste-btn:hover{background:rgba(255,255,255,0.12)}
+.err-msg{
+  margin:8px 0 0;font-size:12px;color:var(--err);display:none;
+}
+.act-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:12px 16px;border-radius:11px;border:0;text-decoration:none;cursor:pointer;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  background:linear-gradient(120deg,var(--em),var(--cy));color:#04120e;
+  transition:transform .12s ease,opacity .15s ease;
+}
+.act-btn:hover{opacity:.94;transform:translateY(-1px)}
+.act-btn.done-btn{
+  background:rgba(16,185,129,.12);color:var(--ok);border:1px solid rgba(52,211,153,.3);
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">
+    <img src="../assets/velyxo-avatar.jpg" alt="Velyxo">
+    <span>Velyxo AI</span>
+  </a>
+  <a class="handle" href="https://x.com/Its_velyxo" target="_blank" rel="noopener noreferrer">@Its_velyxo ↗</a>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag"><i></i>Velyxo AI · Free Drop</span>
+    <h1>Unlock the <span>drop.</span></h1>
+    <p class="hero-p">Paste a post link, follow on X, join Telegram, and your link opens.</p>
+    <ul class="steps-list">
+      <li id="l1" data-n="01" class="active">Paste a @Its_velyxo post link</li>
+      <li id="l2" data-n="02">Follow @Its_velyxo</li>
+      <li id="l3" data-n="03">Join Telegram</li>
+      <li id="l4" data-n="04">Open the link</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-label="Unlock steps">
+    <div class="card-top">
+      <span>How it works</span>
+      <span id="counter">1 / 4</span>
+    </div>
+    <div class="prog"><div id="prog-fill" class="prog-fill"></div></div>
+
+    <div id="box1" class="step-box current">
+      <div class="step-head">
+        <h2 class="step-title">1. Paste a post link</h2>
+        <span id="b1" class="step-badge">Step 1 of 4</span>
+      </div>
+      <p class="step-desc">Copy the link of any post by @Its_velyxo on X and paste it below.</p>
+      <div class="input-row">
+        <input id="post-url" type="url" placeholder="https://x.com/Its_velyxo/status/..." autocomplete="off" spellcheck="false">
+        <button id="paste-btn" class="paste-btn" type="button">Paste</button>
+      </div>
+      <p id="url-err" class="err-msg">Please paste a valid @Its_velyxo X post link (x.com/Its_velyxo/status/...).</p>
+    </div>
+
+    <div id="box2" class="step-box locked">
+      <div class="step-head">
+        <h2 class="step-title">2. Follow @Its_velyxo</h2>
+        <span id="b2" class="step-badge">Locked</span>
+      </div>
+      <p class="step-desc">Tap the button, follow @Its_velyxo on X, then come back.</p>
+      <a id="follow-btn" class="act-btn" href="https://x.com/intent/follow?screen_name=Its_velyxo" target="_blank" rel="noopener noreferrer">Follow @Its_velyxo on X ↗</a>
+    </div>
+
+    <div id="box3" class="step-box locked">
+      <div class="step-head">
+        <h2 class="step-title">3. Join Telegram</h2>
+        <span id="b3" class="step-badge">Locked</span>
+      </div>
+      <p class="step-desc">Tap the button, join the Velyxo channel on Telegram, then come back.</p>
+      <a id="tg-btn" class="act-btn" href="https://t.me/velyxo_alpha" target="_blank" rel="noopener noreferrer">Join Velyxo Telegram ↗</a>
+    </div>
+
+    <div id="box4" class="step-box locked">
+      <div class="step-head">
+        <h2 class="step-title">4. Open your link</h2>
+        <span id="b4" class="step-badge">Locked</span>
+      </div>
+      <p class="step-desc">All steps complete — tap below to open the Velyxo Free AI Drop.</p>
+      <a id="open-btn" class="act-btn" href="../?unlocked=1">Open Velyxo AI Drop →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var K1 = "velyxo_drop_s1_v1", K2 = "velyxo_drop_s2_v1", K3 = "velyxo_drop_s3_v1";
+  var s1 = false, s2 = false, s3 = false;
+  try {
+    s1 = localStorage.getItem(K1) === "1";
+    s2 = localStorage.getItem(K2) === "1";
+    s3 = localStorage.getItem(K3) === "1";
+  } catch (e) {}
+
+  var postInput = document.getElementById("post-url");
+  var pasteBtn = document.getElementById("paste-btn");
+  var errEl = document.getElementById("url-err");
+  var followBtn = document.getElementById("follow-btn");
+  var tgBtn = document.getElementById("tg-btn");
+  var counter = document.getElementById("counter");
+  var fill = document.getElementById("prog-fill");
+
+  var boxes = [1,2,3,4].map(function (i) { return document.getElementById("box" + i); });
+  var badges = [1,2,3,4].map(function (i) { return document.getElementById("b" + i); });
+  var list = [1,2,3,4].map(function (i) { return document.getElementById("l" + i); });
+
+  function isValidPost(v) {
+    var s = (v || "").trim();
+    return /^https?:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/its_velyxo\/status\/\d+/i.test(s);
+  }
+
+  function render() {
+    var cur = !s1 ? 1 : !s2 ? 2 : !s3 ? 3 : 4;
+    counter.textContent = cur + " / 4";
+    fill.style.width = (cur * 25) + "%";
+
+    for (var i = 0; i < 4; i++) {
+      var n = i + 1;
+      boxes[i].classList.remove("locked", "current", "completed");
+      list[i].classList.remove("active", "done");
+      if (n < cur) {
+        boxes[i].classList.add("completed");
+        badges[i].textContent = "✓ Done";
+        list[i].classList.add("done");
+      } else if (n === cur) {
+        boxes[i].classList.add("current");
+        badges[i].textContent = "Step " + n + " of 4";
+        list[i].classList.add("active");
+      } else {
+        boxes[i].classList.add("locked");
+        badges[i].textContent = "Locked";
+      }
+    }
+    if (s1 && !postInput.value) {
+      postInput.value = "https://x.com/Its_velyxo/status/verified";
+    }
+    if (s2) {
+      followBtn.classList.add("done-btn");
+      followBtn.textContent = "✓ Followed @Its_velyxo";
+    }
+    if (s3) {
+      tgBtn.classList.add("done-btn");
+      tgBtn.textContent = "✓ Joined Velyxo Telegram";
+    }
+  }
+
+  function checkInput() {
+    var v = postInput.value.trim();
+    if (!v) { errEl.style.display = "none"; return; }
+    if (isValidPost(v)) {
+      errEl.style.display = "none";
+      s1 = true;
+      try { localStorage.setItem(K1, "1"); } catch (e) {}
+      render();
+    } else {
+      errEl.style.display = "block";
+    }
+  }
+
+  postInput.addEventListener("input", checkInput);
+  postInput.addEventListener("change", checkInput);
+
+  pasteBtn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (txt) {
+        postInput.value = txt || "";
+        checkInput();
+      }).catch(function () { postInput.focus(); });
+    } else {
+      postInput.focus();
+    }
+  });
+
+  followBtn.addEventListener("click", function () {
+    if (!s1) return;
+    s2 = true;
+    try { localStorage.setItem(K2, "1"); } catch (e) {}
+    setTimeout(render, 700);
+  });
+
+  tgBtn.addEventListener("click", function () {
+    if (!s2) return;
+    s3 = true;
+    try { localStorage.setItem(K3, "1"); } catch (e) {}
+    setTimeout(render, 700);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
